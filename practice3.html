@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Verification</title>
+</head>
+<body>
+
+<script>
+    // Prompt user to enter password twice
+    let password1 = prompt("Enter your password:");
+    let password2 = prompt("Re-enter your password:");
+
+    // Check conditions
+    if (password1.length < 8) {
+        alert("Password must be at least 8 characters long.");
+    } else if (password1 !== password2) {
+        alert("Passwords do not match.");
+    } else {
+        alert("Passwords match.");
+    }
+</script>
+
+</body>
+</html>
