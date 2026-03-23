@@ -1,0 +1,132 @@
+<html>
+<head>
+<style>
+
+body {
+	background-color:#191970;
+	}
+h1 {
+	color:lightblue;
+	text-align:center;
+	font-size:50px;
+	margin-bottom:5px;
+	}
+h2 {
+	font-size:30px;
+	color:lightblue;
+	text-align:center;
+	margin-top:5px;
+	margin-bottom:5px;
+	}
+
+p {
+	font-size:25px;
+	color:lightblue;
+	text-align:center;
+	margin-top:10px;
+	}
+
+#title_box {
+	background-color:red;
+	border:5px solid black;
+	height:130px;
+	width:75%;
+	margin:50px auto;
+	margin-bottom:25px;
+	display:flex;
+	flex-direction:columm;
+	justify-content:center;
+	align-content:center;
+	border-radius:10px;
+	}
+
+
+#textBox {
+	background-color:red;
+    	border: solid 3px black;
+	height:250px;
+    	padding: 15px;
+    	width: 75%;
+	margin:50px auto;
+	margin-bottom:25px;
+	display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-content:center;
+        border-radius:10px;
+	
+	}
+
+.controls {
+	margin-bottom:10px;
+	}
+
+input {
+	width:60px;
+	margin-right:5px;
+	}
+button {
+	margin-top:10px;
+	padding:8px 12px;
+	}
+
+
+
+</style>
+</head>
+<body>
+
+<div id="title_box">
+	<h1>Webpage editor</h1>
+</div>
+
+<div id="textBox">
+	<h2>Paragraph to edit</h2>
+	<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vel magna nec neque gravida convallis. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Proin sit amet augue at velit facilisis tincidunt. Nulla facilisi. Curabitur ut orci ac nunc suscipit feugiat. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Donec non turpis vel augue fermentum aliquet.</P>
+</div>
+
+<div class="controls">
+	<strong>Paragraph Text Color:(RGB):</strong><br>
+	R: <input type="number" id="textR" min="0" max="255">
+	G: <input type="number" id="textG" min="0" max="255">
+	B: <input type="number" id="textB" min="0" max="255">
+</div>
+
+<div class="controls">
+	<strong>Border Color:</strong><br>
+	R: <input type="number" id="borderR" min="0" max="255">
+	G: <input type="number" id="borderG" min="0" max="255">
+        B: <input type="number" id="borderB" min="0" max="255">
+</div>
+
+
+<div class="controls">
+	<strong>Border Width:</strong><br>
+        <input type="number" id="borderWidth" min="1"> px
+</div>
+<button onclick="changeStyle()">Apply Changes</button>
+
+<script>
+        function changeStyle() {
+            let textR = document.getElementById("textR").value;
+            let textG = document.getElementById("textG").value;
+            let textB = document.getElementById("textB").value;
+
+            let borderR = document.getElementById("borderR").value;
+            let borderG = document.getElementById("borderG").value;
+            let borderB = document.getElementById("borderB").value;
+
+            let borderWidth = document.getElementById("borderWidth").value;
+
+            let paragraph = document.getElementById("textBox");
+
+            paragraph.style.color = "rgb(" + textR + "," + textG + "," + textB + ")";
+            paragraph.style.borderColor = "rgb(" + borderR + "," + borderG + "," + borderB + ")";
+            paragraph.style.borderWidth = borderWidth + "px";
+        }
+</script>
+
+
+
+</body>
+</html>
